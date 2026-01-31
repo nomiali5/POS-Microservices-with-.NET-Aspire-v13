@@ -73,7 +73,7 @@ This method provides the full observability experience with the Aspire Dashboard
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/pos-microservices-aspire.git
+git clone https://github.com/nomiali5/POS-Microservices-with-.NET-Aspire-v13.git
 cd pos-microservices-aspire
 
 # Ensure Docker Desktop is running
