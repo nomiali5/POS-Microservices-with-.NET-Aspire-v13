@@ -1,0 +1,21 @@
+<Project Sdk="Aspire.AppHost.Sdk/13.1.0">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UserSecretsId>c52e66e9-c00d-4be1-9748-49e8fe5130d6</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.PostgreSQL" Version="13.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\POS.ProductService\POS.ProductService.csproj" />
+    <ProjectReference Include="..\POS.OrderService\POS.OrderService.csproj" />
+    <ProjectReference Include="..\POS.InventoryService\POS.InventoryService.csproj" />
+  </ItemGroup>
+
+</Project>

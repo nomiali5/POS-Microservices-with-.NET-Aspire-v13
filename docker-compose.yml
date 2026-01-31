@@ -1,0 +1,101 @@
+services:
+  # PostgreSQL Database Server
+  postgres:
+    image: postgres:16-alpine
+    container_name: pos-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+      POSTGRES_DB: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-databases.sql:/docker-entrypoint-initdb.d/init-databases.sql
+    networks:
+      - pos-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # pgAdmin for database management
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: pos-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@posadmin.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+    ports:
+      - "5050:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    networks:
+      - pos-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # Product Service
+  productservice:
+    build:
+      context: .
+      dockerfile: src/POS.ProductService/Dockerfile
+    container_name: pos-productservice
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__productdb: "Host=postgres;Port=5432;Database=productdb;Username=postgres;Password=postgres123"
+    ports:
+      - "5000:8080"
+    networks:
+      - pos-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # Order Service
+  orderservice:
+    build:
+      context: .
+      dockerfile: src/POS.OrderService/Dockerfile
+    container_name: pos-orderservice
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__orderdb: "Host=postgres;Port=5432;Database=orderdb;Username=postgres;Password=postgres123"
+    ports:
+      - "5001:8080"
+    networks:
+      - pos-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # Inventory Service
+  inventoryservice:
+    build:
+      context: .
+      dockerfile: src/POS.InventoryService/Dockerfile
+    container_name: pos-inventoryservice
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__inventorydb: "Host=postgres;Port=5432;Database=inventorydb;Username=postgres;Password=postgres123"
+    ports:
+      - "5002:8080"
+    networks:
+      - pos-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+networks:
+  pos-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  pgadmin_data:

@@ -1,0 +1,11 @@
+C:\Users\noomi\OneDrive\Desktop\aspire\src\POS.Shared\bin\Debug\net10.0\POS.Shared.deps.json
+C:\Users\noomi\OneDrive\Desktop\aspire\src\POS.Shared\bin\Debug\net10.0\POS.Shared.dll
+C:\Users\noomi\OneDrive\Desktop\aspire\src\POS.Shared\bin\Debug\net10.0\POS.Shared.pdb
+C:\Users\noomi\OneDrive\Desktop\aspire\src\POS.Shared\obj\Debug\net10.0\POS.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\noomi\OneDrive\Desktop\aspire\src\POS.Shared\obj\Debug\net10.0\POS.Shared.AssemblyInfoInputs.cache
+C:\Users\noomi\OneDrive\Desktop\aspire\src\POS.Shared\obj\Debug\net10.0\POS.Shared.AssemblyInfo.cs
+C:\Users\noomi\OneDrive\Desktop\aspire\src\POS.Shared\obj\Debug\net10.0\POS.Shared.csproj.CoreCompileInputs.cache
+C:\Users\noomi\OneDrive\Desktop\aspire\src\POS.Shared\obj\Debug\net10.0\POS.Shared.dll
+C:\Users\noomi\OneDrive\Desktop\aspire\src\POS.Shared\obj\Debug\net10.0\refint\POS.Shared.dll
+C:\Users\noomi\OneDrive\Desktop\aspire\src\POS.Shared\obj\Debug\net10.0\POS.Shared.pdb
+C:\Users\noomi\OneDrive\Desktop\aspire\src\POS.Shared\obj\Debug\net10.0\ref\POS.Shared.dll
